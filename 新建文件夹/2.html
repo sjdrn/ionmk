@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2</title>
+   <style type="text/css">
+    .box{
+      width: 1000px;;
+      height: 640px;;
+      position:relative;
+      overflow: hidden; 
+    }
+    .box-img{
+        position: absolute;
+        top:0;
+        left: 0;
+        z-index: 1; 
+    }
+    .box-img.active{
+        z-index: 10; 
+    }
+    .box-left, .box-right{
+        width: 35px;
+        height: 70px;
+        background-color: rgba(240, 248, 255, 0.637);
+        color: aliceblue;
+        top: 195px;
+        border-radius: 5px 0 0 5px; 
+        text-align: center;        
+        line-height: 70px;
+        font-size: 27px;
+        position: absolute;
+        z-index: 20; 
+        cursor: pointer; 
+    }
+    .box-left{
+        border-radius: 0 5px 5px 0; 
+        left: 0;
+    }
+    .box-right{
+        right: 0;
+    }
+    .box-zhiding li{
+        width: 20px;
+        height: 20px;
+        border-radius: 100%;
+        float: left;    
+        margin-right: 20px;
+        background-color: rgba(255,255,255,0.5);
+        cursor: pointer;
+    }
+    .box-zhiding li.active{
+        background-color: rgb(255, 255, 255); 
+    }
+    .box-zhiding{
+        position: absolute;
+        bottom: 5%;
+        right: 20px;
+        z-index: 16;
+    }
+   </style>
+   <style>.wqe{
+    color: brown;
+   }
+    </style>
+</head>
+<body>
+    <h1 class="wqe">桃花螈</h1>
+    <div class="box">
+         <div class="box-img active"><img src="./img/2025-10-06_22.54.25.png" width="1000" height="640"></div>
+        <div class="box-img"><img src="./img/Image_1759762642869.png" width="1000" height="640"></div>
+        <div class="box-img"><img src="./img/Image_1759762671984.png" width="1000" height="640"></div>
+        <div class="box-img"><img src="./img/Image_1759762688672.png" width="1000" height="640"></div>
+        <div class="box-img"><img src="./img/Image_1759763141757.png" width="1000" height="640"></div>
+        <div class="box-left">&lt;</div>
+        <div class="box-right">&gt;</div>
+        <div class="box-zhiding">
+            <ul>
+                <li class="active"></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        
+        const imgs = document.querySelectorAll('.box-img');
+        const dots = document.querySelectorAll('.box-zhiding li');
+        const leftBtn = document.querySelector('.box-left');
+        const rightBtn = document.querySelector('.box-right');
+        let currentIndex = 0; 
+        let timer = null; 
+        
+        function switchImg(index) {
+           
+            imgs.forEach(img => img.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            imgs[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentIndex = index; 
+        }
+
+       
+        function autoPlay() {
+            timer = setInterval(() => {
+                currentIndex = (currentIndex + 1) % imgs.length;
+                switchImg(currentIndex);
+            }, 4000); 
+        }
+        autoPlay(); 
+
+        
+        leftBtn.addEventListener('click', () => {
+            clearInterval(timer); 
+            currentIndex = (currentIndex - 1 + imgs.length) % imgs.length;
+            switchImg(currentIndex);
+            autoPlay();
+        });
+
+       
+        rightBtn.addEventListener('click', () => {
+            clearInterval(timer);
+            currentIndex = (currentIndex + 1) % imgs.length;
+            switchImg(currentIndex);
+            autoPlay();
+        });
+
+       
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                clearInterval(timer);
+                switchImg(index);
+                autoPlay();
+            });
+        });
+
+        const box = document.querySelector('.box');
+        box.addEventListener('mouseenter', () => {
+            clearInterval(timer);
+        });
+        box.addEventListener('mouseleave', () => {
+            autoPlay();
+        });
+    </script>
+    <h3><a href="./1.html">成员弹窗</a></h3>
+</body>
+</html>
